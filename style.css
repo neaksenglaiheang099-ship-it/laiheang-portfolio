@@ -1,0 +1,292 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FAF9F6;
+    color: #26352E;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* Navigation */
+header {
+    background: #FAF9F6;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #E7E3DA;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #315B46;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #A17C49;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    min-height: 570px;
+    padding: 90px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.eyebrow {
+    color: #A17C49;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #315B46;
+}
+
+.hero h2 {
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: #68736B;
+    max-width: 620px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary {
+    background: #315B46;
+    color: white;
+}
+
+.primary:hover {
+    background: #234332;
+}
+
+.secondary {
+    border: 1px solid #315B46;
+    color: #315B46;
+}
+
+.secondary:hover {
+    background: #EDEFEA;
+}
+
+.hero-image {
+    width: 280px;
+    height: 330px;
+    flex-shrink: 0;
+    background: #E9E5DB;
+    border-radius: 150px 150px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-placeholder {
+    font-size: 75px;
+    font-weight: bold;
+    color: #315B46;
+}
+
+/* General Sections */
+.section {
+    padding: 85px 8%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin-bottom: 30px;
+    color: #315B46;
+}
+
+.section > p:not(.eyebrow) {
+    color: #68736B;
+    max-width: 850px;
+}
+
+.light-section {
+    max-width: none;
+    background: #F0EFE9;
+    padding-left: max(8%, calc((100% - 1200px) / 2));
+    padding-right: max(8%, calc((100% - 1200px) / 2));
+}
+
+/* Cards */
+.info-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #E7E3DA;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.info-card h3 {
+    color: #315B46;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: #68736B;
+    font-size: 14px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tag {
+    display: inline-block;
+    background: #E9EFEA;
+    color: #315B46;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 12px 5px 0 0;
+}
+
+/* Contact */
+#contact a {
+    color: #315B46;
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #263B30;
+    color: #F5F3ED;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 850px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #FAF9F6;
+        flex-direction: column;
+        padding: 25px 5%;
+        border-bottom: 1px solid #E7E3DA;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 55px;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 220px;
+        height: 250px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
